@@ -44,6 +44,19 @@ Please report problems in this repo's [Issues](https://github.com/darwinchentw/o
 
 **Car not recognized?** If the device says your car is not supported, or only runs in dashcam mode, your car's firmware versions may differ from the ones currently listed. Please open an issue with a route link so your firmware versions can be added.
 
+## 📜 License
+This project uses software from Haibin Wen and SUNNYPILOT LLC and is licensed under a custom license requiring permission for use.
+
+This software is licensed under a custom license requiring permission for use. See [`LICENSE.md`](../LICENSE.md) (sunnypilot) and [`LICENSE`](../LICENSE) (comma.ai openpilot, MIT) for the full terms.
+
+openpilot is released under the MIT license. Some parts of the software are released under other licenses as specified.
+
+Any user of this software shall indemnify and hold harmless Comma.ai, Inc. and its directors, officers, employees, agents, stockholders, affiliates, subcontractors and customers from and against all allegations, claims, actions, suits, demands, damages, liabilities, obligations, losses, settlements, judgments, costs and expenses (including without limitation attorneys' fees and costs) which arise out of, relate to or result from any use of this software by user.
+
+**THIS IS ALPHA QUALITY SOFTWARE FOR RESEARCH PURPOSES ONLY. THIS IS NOT A PRODUCT.
+YOU ARE RESPONSIBLE FOR COMPLYING WITH LOCAL LAWS AND REGULATIONS.
+NO WARRANTY EXPRESSED OR IMPLIED.**
+
 ---
 
 <a id="中文"></a>
@@ -89,3 +102,12 @@ C4 會自動從 `22obtw` 分支下載更新，熄火後重新開機時套用。�
 請在本 repo 的 [Issues](https://github.com/darwinchentw/openpilot/issues) 回報，說明發生的情況、時間，並附上 [comma connect](https://connect.comma.ai/) 的行程連結。
 
 **車子辨識不到？** 開機後如果顯示「車型不支援」或只進入行車記錄器模式，可能是你的車韌體版本跟目前收錄的不同。請到 Issues 回報並附上行程連結，方便加入你的韌體版本。
+
+## 📜 授權與免責
+This project uses software from Haibin Wen and SUNNYPILOT LLC and is licensed under a custom license requiring permission for use.
+
+本專案使用 Haibin Wen 與 SUNNYPILOT LLC 的軟體，採用需經許可才能使用的自訂授權（This software is licensed under a custom license requiring permission for use.）。完整條款請見 [`LICENSE.md`](../LICENSE.md)（sunnypilot）及 [`LICENSE`](../LICENSE)（comma.ai openpilot，MIT）。
+
+本軟體部分程式碼來自 comma.ai 的 openpilot，依其規定附上英文原文聲明（見上方英文段落「License」）。白話說明如下，實際條款以英文原文為準：
+
+本軟體為 alpha 階段的研究用軟體，不是產品，不提供任何明示或默示的保證。使用者須自行承擔使用本軟體產生的一切風險與責任，並自行遵守所在地（例如台灣）的法規。comma.ai、sunnypilot 及本 fork 的作者均不負任何責任；如因使用者使用本軟體而使 comma.ai 遭受任何求償或損失，須由使用者負責賠償。
