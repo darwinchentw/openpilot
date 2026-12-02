@@ -292,6 +292,12 @@ class Updater:
       try:
         branch = self.get_branch(basedir)
         commit = self.get_commit_hash(basedir)[:7]
+        # fork: show our own vXX.XX (from fork_version) in place of the commit hash
+        try:
+          with open(os.path.join(basedir, "fork_version")) as f:
+            commit = f.read().strip() or commit
+        except OSError:
+          pass
         with open(os.path.join(basedir, "openpilot", "sunnypilot", "common", "version.h")) as f:
           version = f.read().split('"')[1]
 
