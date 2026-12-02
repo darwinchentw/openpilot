@@ -104,8 +104,6 @@ C4 會自動從 `22obtw` 分支下載更新，熄火後重新開機時套用。�
 **車子辨識不到？** 開機後如果顯示「車型不支援」或只進入行車記錄器模式，可能是你的車韌體版本跟目前收錄的不同。請到 Issues 回報並附上行程連結，方便加入你的韌體版本。
 
 ## 📜 授權與免責
-This project uses software from Haibin Wen and SUNNYPILOT LLC and is licensed under a custom license requiring permission for use.
-
 本專案使用 Haibin Wen 與 SUNNYPILOT LLC 的軟體，採用需經許可才能使用的自訂授權（This software is licensed under a custom license requiring permission for use.）。完整條款請見 [`LICENSE.md`](../LICENSE.md)（sunnypilot）及 [`LICENSE`](../LICENSE)（comma.ai openpilot，MIT）。
 
 本軟體部分程式碼來自 comma.ai 的 openpilot，依其規定附上英文原文聲明（見上方英文段落「License」）。白話說明如下，實際條款以英文原文為準：
