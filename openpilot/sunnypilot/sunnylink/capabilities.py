@@ -10,6 +10,8 @@ from openpilot.cereal import custom, messaging
 from opendbc.car.structs import car
 from opendbc.car.hyundai.values import CAR as HYUNDAI_CAR, UNSUPPORTED_LONGITUDINAL_CAR
 from opendbc.car.subaru.values import CAR as SUBARU_CAR, SubaruFlags
+from opendbc.sunnypilot.car.subaru.stop_start import STOP_START_CARS as SUBARU_STOP_START_CARS, \
+  stop_start_supported as subaru_stop_start_supported
 from opendbc.sunnypilot.car.interfaces import has_bsm
 from opendbc.sunnypilot.car.tesla.values import TeslaFlagsSP
 from openpilot.common.params import Params
@@ -42,6 +44,7 @@ CAPABILITY_FIELDS = (
   "stock_longitudinal",
   "device_type",
   "subaru_has_sng",
+  "subaru_has_stop_start_off",
   "hyundai_alpha_long_available",
 )
 
@@ -64,6 +67,7 @@ CAPABILITY_LABELS: dict[str, str] = {
   "stock_longitudinal": "stock longitudinal",
   "device_type": "Device type",
   "subaru_has_sng": "Subaru Stop-and-Go available",
+  "subaru_has_stop_start_off": "Subaru Auto Stop/Start OFF available",
   "hyundai_alpha_long_available": "Hyundai Alpha Longitudinal available",
 }
 
@@ -105,11 +109,13 @@ def _resolve_brand_capabilities(caps: dict, bundle_platform: str, CP) -> None:
         flags = SUBARU_CAR[bundle_platform].config.flags
         caps["subaru_has_sng"] = not bool(flags & (SubaruFlags.GLOBAL_GEN2 | SubaruFlags.HYBRID))
         caps["has_stop_and_go"] = caps["subaru_has_sng"]
+        caps["subaru_has_stop_start_off"] = SUBARU_CAR[bundle_platform] in SUBARU_STOP_START_CARS
       except KeyError:
         cloudlog.exception(f"capabilities: unknown subaru platform {bundle_platform!r}")
     elif CP is not None:
       caps["subaru_has_sng"] = not bool(CP.flags & (SubaruFlags.GLOBAL_GEN2 | SubaruFlags.HYBRID))
       caps["has_stop_and_go"] = caps["subaru_has_sng"]
+      caps["subaru_has_stop_start_off"] = subaru_stop_start_supported(CP)
 
 
 def generate_capabilities(params: Params | None = None) -> dict:

@@ -295,6 +295,7 @@ class TestKnownVehicleSettings(OpenpilotTestCase):
     keys = {i["key"] for i in _brand_items(schema["vehicle_settings"].get("subaru"))}
     assert "SubaruStopAndGo" in keys
     assert "SubaruStopAndGoManualParkingBrake" in keys
+    assert "SubaruStopStartOff" in keys
 
 
 class TestItemCompleteness(OpenpilotTestCase):
