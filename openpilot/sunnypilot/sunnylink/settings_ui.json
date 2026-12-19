@@ -2237,7 +2237,7 @@
           "key": "SubaruStopStartOff",
           "widget": "toggle",
           "title": "Auto Stop/Start OFF",
-          "description": "Turns the engine Auto Stop/Start off the first time you press the brake in each drive, in any gear, like pressing the button on the dash.",
+          "description": "Turns the engine Auto Stop/Start off at the first full stop of each drive with the brake pressed, in any gear, like pressing the button on the dash. Never while moving.",
           "enablement": [
             {
               "type": "offroad_only"

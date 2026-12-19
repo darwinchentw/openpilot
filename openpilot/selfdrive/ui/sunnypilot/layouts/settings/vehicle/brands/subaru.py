@@ -57,8 +57,8 @@ class SubaruSettings(BrandSettings):
       tr("Experimental feature to enable auto-resume during stop-and-go for certain supported Subaru platforms."),
       tr("Experimental feature to enable stop and go for Subaru Global models with manual handbrake. " +
          "Models with electric parking brake should keep this disabled. Thanks to martinl for this implementation!"),
-      tr("Turns the engine Auto Stop/Start off the first time you press the brake in each drive, in any gear, " +
-         "like pressing the button on the dash. Based on StarPilot."),
+      tr("Turns the engine Auto Stop/Start off at the first full stop of each drive with the brake pressed, in any gear, " +
+         "like pressing the button on the dash. Never while moving. Based on StarPilot."),
     ]
     toggles = [self.stop_and_go_toggle, self.stop_and_go_manual_parking_brake_toggle, self.stop_start_off_toggle]
     available = [self.has_stop_and_go, self.has_stop_and_go, self.has_stop_start_off]
