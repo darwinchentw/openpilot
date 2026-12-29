@@ -38,6 +38,10 @@ The C4 downloads updates from the `22obtw` branch automatically and applies them
 - **Fingerprinting**: adds a fingerprint for the Taiwan-spec 2022 Subaru Outback
 - **MADS fixes**:
   - The LKAS button no longer affects MADS state
+- **Auto Stop/Start OFF** (since v1.1.0): toggle `SubaruStopStartOff`, **off by default**
+  - When the car is fully stopped with the brake pressed, the device presses the dash Auto Stop/Start OFF button. If it didn't turn off, it tries again at a later stop, up to 3 presses per drive.
+  - **Modifies panda safety code** to allow only that one button message. Steering, throttle and brake limits are unchanged.
+  - **Experimental.** Use at your own risk. You are responsible for complying with local laws and regulations.
 
 ## 🐞 Reporting issues
 Please report problems in this repo's [Issues](https://github.com/darwinchentw/openpilot/issues). Describe what happened and when, and include a [comma connect](https://connect.comma.ai/) route link.
@@ -97,6 +101,10 @@ C4 會自動從 `22obtw` 分支下載更新，熄火後重新開機時套用。�
 - **車型辨識**：新增台規 2022 年式 Subaru Outback fingerprint
 - **MADS 修正**：
   - LKAS 按鈕不會影響 MADS 狀態
+- **Auto Stop/Start OFF**（v1.1.0 起）：開關 `SubaruStopStartOff`，**預設關閉**
+  - 車子完全停止、踩著煞車時，裝置會自動按一下儀表板的 Auto Stop/Start OFF 按鈕。沒關成功的話，之後停車會再試，一趟最多按 3 次。
+  - **有修改 panda 安全碼**，只多允許這一則按鈕訊息；轉向、油門、煞車的限制都沒有改。
+  - **實驗性功能。** 使用風險自負，並請自行遵守當地法規。
 
 ## 🐞 問題回報
 請在本 repo 的 [Issues](https://github.com/darwinchentw/openpilot/issues) 回報，說明發生的情況、時間，並附上 [comma connect](https://connect.comma.ai/) 的行程連結。
