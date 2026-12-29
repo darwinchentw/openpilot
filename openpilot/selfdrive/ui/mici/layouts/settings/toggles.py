@@ -6,6 +6,7 @@ from openpilot.system.ui.lib.application import gui_app
 from openpilot.selfdrive.ui.layouts.settings.common import restart_needed_callback
 from openpilot.selfdrive.ui.ui_state import ui_state
 from openpilot.selfdrive.ui.mici.layouts.settings.initial_cruise_speed import InitialCruiseSpeedButton
+from opendbc.sunnypilot.car.subaru.stop_start import stop_start_supported
 
 PERSONALITY_TO_INT = log.LongitudinalPersonality.schema.enumerants
 
@@ -36,7 +37,10 @@ class TogglesLayoutMici(NavScroller):
     enable_openpilot = BigParamControl("enable sunnypilot", "OpenpilotEnabledToggle", toggle_callback=restart_needed_callback,
                                        description="Enable to use sunnypilot driver assistance.\n" +
                                                    "Disable to use your car's stock driver assistance.")
-
+    stop_start_off = BigParamControl("auto stop/start off", "SubaruStopStartOff",
+                                     description="Turn on to press the dash Auto Stop/Start OFF button for you at the first full stop of each drive.\n" +
+                                                 "Turn off to leave the car's Auto Stop/Start alone.\n" +
+                                                 "Can only be changed while the car is off.")
 
     self._scroller.add_widgets([
       self._personality_toggle,
@@ -47,6 +51,7 @@ class TogglesLayoutMici(NavScroller):
       record_front,
       record_mic,
       enable_openpilot,
+      stop_start_off,
     ])
 
     # Toggle lists
@@ -57,11 +62,15 @@ class TogglesLayoutMici(NavScroller):
       ("RecordFront", record_front),
       ("RecordAudio", record_mic),
       ("OpenpilotEnabledToggle", enable_openpilot),
+      ("SubaruStopStartOff", stop_start_off),
     )
 
     enable_openpilot.set_enabled(lambda: not ui_state.engaged)
     record_front.set_enabled(False if ui_state.params.get_bool("RecordFrontLock") else (lambda: not ui_state.engaged))
     record_mic.set_enabled(lambda: not ui_state.engaged)
+    # read once at the start of a drive, so only allow changes offroad (same as sunnylink)
+    stop_start_off.set_enabled(ui_state.is_offroad)
+    stop_start_off.set_visible(lambda: ui_state.CP is not None and stop_start_supported(ui_state.CP))
 
     if ui_state.params.get_bool("ShowDebugInfo"):
       gui_app.set_show_touches(True)
