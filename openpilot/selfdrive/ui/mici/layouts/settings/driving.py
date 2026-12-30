@@ -6,6 +6,7 @@ from openpilot.system.ui.lib.application import gui_app
 from openpilot.selfdrive.ui.layouts.settings.common import restart_needed_callback
 from openpilot.selfdrive.ui.ui_state import ui_state
 from openpilot.selfdrive.ui.mici.layouts.settings.initial_cruise_speed import InitialCruiseSpeedButton
+from opendbc.sunnypilot.car.subaru.stop_start import stop_start_supported
 
 PERSONALITY_TO_INT = log.LongitudinalPersonality.schema.enumerants
 
@@ -28,7 +29,10 @@ class DrivingLayoutMici(NavScroller):
     enable_openpilot = BigParamControl("enable sunnypilot", "OpenpilotEnabledToggle", toggle_callback=restart_needed_callback,
                                        description="Enable to use sunnypilot driver assistance.\n" +
                                                    "Disable to use your car's stock driver assistance.")
-
+    stop_start_off = BigParamControl("auto stop/start off", "SubaruStopStartOff",
+                                     description="Turn on to press the dash Auto Stop/Start OFF button for you at the first full stop of each drive.\n" +
+                                                 "Turn off to leave the car's Auto Stop/Start alone.\n" +
+                                                 "Can only be changed while the car is off.")
 
     self._scroller.add_widgets([
       self._personality_toggle,
@@ -36,6 +40,7 @@ class DrivingLayoutMici(NavScroller):
       always_on_dm_toggle,
       ldw_toggle,
       enable_openpilot,
+      stop_start_off,
     ])
 
     # Toggle lists
@@ -43,10 +48,14 @@ class DrivingLayoutMici(NavScroller):
       ("IsLdwEnabled", ldw_toggle),
       ("AlwaysOnDM", always_on_dm_toggle),
       ("OpenpilotEnabledToggle", enable_openpilot),
+      ("SubaruStopStartOff", stop_start_off),
     )
 
     enable_openpilot.set_enabled(lambda: not ui_state.engaged)
     always_on_dm_toggle.set_enabled(not ui_state.params.get_bool("AlwaysOnDMLock"))
+    # read once at the start of a drive, so only allow changes offroad (same as sunnylink)
+    stop_start_off.set_enabled(ui_state.is_offroad)
+    stop_start_off.set_visible(lambda: ui_state.CP is not None and stop_start_supported(ui_state.CP))
 
     if ui_state.params.get_bool("ShowDebugInfo"):
       gui_app.set_show_touches(True)
