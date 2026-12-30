@@ -12,7 +12,7 @@ from openpilot.system.ui.widgets import Widget
 if gui_app.big_ui():
   PROGRESS_BAR_WIDTH = 1000
   PROGRESS_BAR_HEIGHT = 20
-  BADGE = "formosapilot_badge.png"
+  BADGE = "trailpilot_badge.png"
   BADGE_WIDTH, BADGE_HEIGHT = 872, 760
   WRAPPED_SPACING = 50
   CENTERED_SPACING = 60
@@ -21,7 +21,7 @@ if gui_app.big_ui():
 else:
   PROGRESS_BAR_WIDTH = 268
   PROGRESS_BAR_HEIGHT = 10
-  BADGE = "formosapilot_badge_mici.png"
+  BADGE = "trailpilot_badge_mici.png"
   BADGE_WIDTH, BADGE_HEIGHT = 234, 204
   WRAPPED_SPACING = 4
   CENTERED_SPACING = 10
